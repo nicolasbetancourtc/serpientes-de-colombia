@@ -1,18 +1,29 @@
 confusion_matrix@matplotlib:
-  type: matplotlib.MatplotlibWriter
-  filepath: data/07_reporting/confusion_matrix.png
-  save_args:
-    format: png
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: reporting
+  dataset:
+    type: matplotlib.MatplotlibWriter
+    filepath: data/07_reporting/confusion_matrix.png
+    save_args:
+      format: png
+
 confusion_matrix_train@matplotlib:
-  type: matplotlib.MatplotlibWriter
-  filepath: data/07_reporting/confusion_matrix_train.png
-  save_args:
-    format: png
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: reporting
+  dataset:
+    type: matplotlib.MatplotlibWriter
+    filepath: data/07_reporting/confusion_matrix_train.png
+    save_args:
+      format: png
+
 loss_history_plot@matplotlib:
-  type: matplotlib.MatplotlibWriter
-  filepath: data/07_reporting/loss_history_plot.png
-  save_args:
-    format: png
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: reporting
+  dataset:
+    type: matplotlib.MatplotlibWriter
+    filepath: data/07_reporting/loss_history_plot.png
+    save_args:
+      format: png
 
 sample_predictions@pandas:
   type: pandas.CSVDataset
@@ -23,3 +34,39 @@ sample_predictions_folder:
   path: data/07_reporting/sample_predictions
   dataset:
     type: pillow.ImageDataset
+
+confusion_bar_plot@matplotlib:
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: reporting
+  dataset:
+    type: matplotlib.MatplotlibWriter
+    filepath: data/07_reporting/confusion_bar_plot.png
+    save_args:
+      format: png
+
+confusion_bar_plot_train@matplotlib:
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: reporting
+  dataset:
+    type: matplotlib.MatplotlibWriter
+    filepath: data/07_reporting/confusion_bar_plot_train.png
+    save_args:
+      format: png
+
+classification_report@matplotlib:
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: reporting
+  dataset:
+    type: matplotlib.MatplotlibWriter
+    filepath: data/07_reporting/classification_report.png
+    save_args:
+      format: png
+
+classification_report_train@matplotlib:
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: reporting
+  dataset:
+    type: matplotlib.MatplotlibWriter
+    filepath: data/07_reporting/classification_report_train.png
+    save_args:
+      format: png

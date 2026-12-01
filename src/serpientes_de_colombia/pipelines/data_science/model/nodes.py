@@ -10,7 +10,7 @@ from torchvision import  transforms
 from PIL import Image
 from .utils import model_calibration, load_generators
 from torchvision.models import get_model
-def fxd_feature_extraction_from_backbone(train_image_dataset,validation_image_dataset, training_params, label_map, device, backbone_model):
+def fxd_feature_extraction_from_backbone(train_image_dataset,validation_image_dataset, training_params, transform_parameters, label_map, device, backbone_model):
     
     
     
@@ -23,7 +23,7 @@ def fxd_feature_extraction_from_backbone(train_image_dataset,validation_image_da
     print('=='*20)
     print('=='*20)
 
-    training_generator,validation_generator=load_generators(train_image_dataset,validation_image_dataset, training_params, label_map, device)
+    training_generator,validation_generator=load_generators(train_image_dataset,validation_image_dataset, training_params, transform_parameters, label_map, device)
     device = torch.device("cuda" if device=="cuda" and  torch.cuda.is_available() else "cpu")
     num_classes=len(label_map.keys())
 

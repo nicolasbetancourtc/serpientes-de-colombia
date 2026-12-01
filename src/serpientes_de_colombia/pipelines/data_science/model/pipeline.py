@@ -12,6 +12,7 @@ def create_pipeline(**kwargs):
                 inputs=["train_set" , 
                         "validation_set", 
                         "params:training_params" ,
+                        "params:transforms_params",
                         'label_encoder',
                         'device',
                         f"params:backbone_model"

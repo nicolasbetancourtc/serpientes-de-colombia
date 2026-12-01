@@ -1,0 +1,16 @@
+artifact_uri: file:///Users/nicolasbetancourt/Documents/GitHub/serpientes-de-colombia/mlflow_runs/847054659047750579/3e3219da9c9b4db49ae10cd045d7019b/artifacts
+deleted_time: 1793721174145
+end_time: 1793713380775
+entry_point_name: ''
+experiment_id: '847054659047750579'
+lifecycle_stage: deleted
+run_id: 3e3219da9c9b4db49ae10cd045d7019b
+run_name: judicious-wasp-35
+run_uuid: 3e3219da9c9b4db49ae10cd045d7019b
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1793709754271
+status: 3
+tags: []
+user_id: nicolasbetancourt

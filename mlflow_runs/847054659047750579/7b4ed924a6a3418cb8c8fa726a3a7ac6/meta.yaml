@@ -1,0 +1,15 @@
+artifact_uri: file:///Users/nicolasbetancourt/Documents/GitHub/serpientes-de-colombia/mlflow_runs/847054659047750579/7b4ed924a6a3418cb8c8fa726a3a7ac6/artifacts
+end_time: 1793729438331
+entry_point_name: ''
+experiment_id: '847054659047750579'
+lifecycle_stage: active
+run_id: 7b4ed924a6a3418cb8c8fa726a3a7ac6
+run_name: gentle-turtle-994
+run_uuid: 7b4ed924a6a3418cb8c8fa726a3a7ac6
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1793721796678
+status: 3
+tags: []
+user_id: nicolasbetancourt

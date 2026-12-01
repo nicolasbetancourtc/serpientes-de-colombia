@@ -5,28 +5,73 @@ from torchvision import  transforms
 from torch.utils.data import DataLoader
 
 
+def build_transforms(transform_parameters):
 
+    image_size = transform_parameters["image_size"]
+    normalization = transform_parameters["normalization"]
 
-def load_generators(train_image_dataset,validation_image_dataset, training_params, label_map, device):
-    train_transform = transforms.Compose([
-        transforms.Resize((224, 224)),   # resize WITHOUT cropping
-        transforms.RandomHorizontalFlip(p=0.5),
-        transforms.RandomRotation(15),   # small rotations
-        transforms.ToTensor(),
-        transforms.Normalize(
-            mean=[0.485, 0.456, 0.406],
-            std=[0.229, 0.224, 0.225]
+    # Common transformations
+    train_transforms = [
+        transforms.Resize(tuple(image_size))
+    ]
+
+    validation_transforms = [
+        transforms.Resize(tuple(image_size))
+    ]
+
+    # Training augmentations
+    train_parameters = transform_parameters["train"]
+
+    if train_parameters["horizontal_flip"]["enabled"]:
+        train_transforms.append(
+            transforms.RandomHorizontalFlip(
+                p=train_parameters["horizontal_flip"]["p"]
+            )
         )
-            ])
 
-    val_transform = transforms.Compose([
-    transforms.Resize((224, 224)),   # same resizing, no randomness
-    transforms.ToTensor(),
-    transforms.Normalize(
-        mean=[0.485, 0.456, 0.406],
-        std=[0.229, 0.224, 0.225]
+    if train_parameters["rotation"]["enabled"]:
+        train_transforms.append(
+            transforms.RandomRotation(
+                degrees=train_parameters["rotation"]["degrees"]
+            )
+        )
+
+    if train_parameters["color_jitter"]["enabled"]:
+        train_transforms.append(
+        transforms.RandomApply(
+            [
+                transforms.ColorJitter(
+                    brightness=train_parameters["color_jitter"]["brightness"],
+                    contrast=train_parameters["color_jitter"]["contrast"],
+                )
+            ],
+            p=train_parameters["color_jitter"]["p"]
+        )
     )
-    ])
+
+    # Common transformations applied after augmentation
+    for transform_list in [
+        train_transforms,
+        validation_transforms
+    ]:
+        transform_list.append(transforms.ToTensor())
+
+        transform_list.append(
+            transforms.Normalize(
+                mean=normalization["mean"],
+                std=normalization["std"]
+            )
+        )
+
+    return (
+        transforms.Compose(train_transforms),
+        transforms.Compose(validation_transforms)
+    )
+
+def load_generators(train_image_dataset,validation_image_dataset, training_params, transform_parameters, label_map, device):
+
+    train_transform,val_transform=build_transforms(transform_parameters)
+    
     target_transform=lambda x: label_map.get(x)
 
     training_set = train_image_dataset.with_transforms(

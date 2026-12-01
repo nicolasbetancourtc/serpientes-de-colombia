@@ -1,0 +1,15 @@
+artifact_uri: file:///Users/nicolasbetancourt/Documents/GitHub/serpientes-de-colombia/mlflow_runs/847054659047750579/e7d44a5da0964a268ed9f57ec3ef8d84/artifacts
+end_time: 1793736352004
+entry_point_name: ''
+experiment_id: '847054659047750579'
+lifecycle_stage: active
+run_id: e7d44a5da0964a268ed9f57ec3ef8d84
+run_name: sin_jitter
+run_uuid: e7d44a5da0964a268ed9f57ec3ef8d84
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1793732983606
+status: 3
+tags: []
+user_id: nicolasbetancourt
